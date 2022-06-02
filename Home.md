@@ -7,7 +7,7 @@ Once installed, you should run:
 The needed libraries will be installed.
 ## Run local tests
 Tests are run using Codeception, which is extends PHPUnit for WordPress. It comes shipped with composer tools. Tests are either run locally (local server, if you have PHP/MYSQL installed on your computer) or remotely (remote server). First you need to configure a .env.testing file, filling your personal values:
-`# Remote
+# Remote
 TEST_REMOTE_WP_URL='HTTPMYREMOTEURL'
 TEST_REMOTE_DB_DSN='mysql:host=REMOTESQLHOSTNAME;dbname=REMOTESQLDBNAME'
 TEST_REMOTE_DB_NAME='REMOTESQLPASSWORD'
@@ -30,7 +30,7 @@ TEST_LOCAL_DB_DSN='mysql:host=LOCALSQLHOSTNAME;dbname=LOCALSQLDBNAME'
 TEST_LOCAL_DB_NAME='LOCALSQLPASSWORD'
 TEST_LOCAL_DB_HOST='LOCALSQLHOSTNAME'
 TEST_LOCAL_DB_USER='LOCALUSER'
-TEST_LOCAL_DB_PASSWORD='LOCALPASSWORD'`
+TEST_LOCAL_DB_PASSWORD='LOCALPASSWORD'
 Then you can run all remote tests:
 `php vendor/bin/codecept run -vvv acceptanceRemote --env wpfirefox`
 Or run all local tests with:
