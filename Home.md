@@ -8,8 +8,27 @@ Once installed, you should run:
 
 The needed libraries will be installed.
 
+## Use webpack for development and build `/dist` folder
+
+Webpack is used for development. A script copies all files from src/ to dist/ with `npm run build`. An automatic upload to a remote webserver is processed if using `npm run watch`. Webpack automatically minimises JS and CSS files, builds WordPress blocks, rename all vendor libraries namespaces to avoid any conflict with a third-party plugin.
+
+In order to upload to your remote server when using the watch method, you need to create a config file named ./.env.ssh.js and put the following variables and values:
+
+module.exports = {
+	mainserver: {						/* Remote server */
+		dist: 'REMOTELUMIEREPLUGINPATH',
+		hostname: 'REMOTEHOSTNAME',
+		port: 'REMOTEPORT',
+		username: 'REMOTEUSERNAME',
+		key: 'REMOTESSHFILE'},
+	proxy: {						/* Local web address */
+		address: 'LOCALWEBHTTPADRESS'
+		},
+}
+
 ## Run local tests
-Tests are run using Codeception, which is extends PHPUnit for WordPress. It comes shipped with composer tools. Tests are either run locally (local server, if you have PHP/MYSQL installed on your computer) or remotely (remote server). First you need to configure a .env.testing file, filling your personal values:
+
+Tests are run using [codeception](https://codeception.com/), which is extends PHPUnit for WordPress. Tests are either run locally (local server, if you have PHP/MYSQL installed on your computer) or remotely (remote server). First you need to configure a ./.env.codeception file, filling your personal values:
 
 TEST_REMOTE_WP_URL='HTTPMYREMOTEURL'
 TEST_REMOTE_DB_DSN='mysql:host=REMOTESQLHOSTNAME;dbname=REMOTESQLDBNAME'
@@ -34,33 +53,6 @@ TEST_LOCAL_DB_USER='LOCALUSER'
 TEST_LOCAL_DB_PASSWORD='LOCALPASSWORD'
 
 Then you can run all remote tests:
-`php vendor/bin/codecept run -vvv acceptanceRemote --env wpfirefox`
+`php vendor/bin/codecept run -vvv acceptanceRemote --env wpchrome`
 Or run all local tests with:
-`php vendor/bin/codecept run -vvv acceptanceLocal --env wpfirefox`
-
-## Use gulp for development
-
-Composer library gulp is used for development. A script copy all edited files from src/ to dist/, and then upload to a remote webserver the edited files. It automatically minimises JS and CSS files.
-
-You need to create a config file named .gulpcredentials.js, where you fill you personal config values:
-
-module.exports = {
-	mainserver: {						/* Remote server */
-		dist: 'REMOTELUMIEREPLUGINPATH',
-		hostname: 'REMOTEHOSTNAME',
-		port: 'REMOTEPORT',
-		username: 'REMOTEUSERNAME',
-		key: 'REMOTESSHFILE'},
-	proxy: {						/* Local web address */
-		address: 'LOCALWEBHTTPADRESS'
-		},
-	base: {						/* if it must be an absolute path */
-		gulpimg: 'LOCALGULPPNGPICTUREFILE'
-		}
-}
-
-Then run `npm run watch`
-
-## Linting
-
-Lumière! Movies comes with linting tools that can be run on all src/ files: `npm run lint`
+`php vendor/bin/codecept run -vvv acceptanceLocal --env wpchrome`
